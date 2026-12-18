@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KleanSlate Services — Precision Hygiene &amp; Facility Sanitation in Abuja</title>
+  <link rel="stylesheet" href="stlyes.css" />
+  <link rel="icon" type="image/png" href="images/logo.png">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" data-header>
+    <div class="navbar-container">
+      <a class="brand" href="#top" aria-label="KleanSlate Services Abuja Home">
+        <img
+          class="brand__logo"
+          src="images/logo.png"
+          alt="KleanSlate Services mascot logo"
+          width="48"
+          height="48"
+        />
+        <span class="brand__text">
+          <span class="brand__name">KleanSlate</span>
+          <span class="brand__tagline">Services · Abuja</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+      <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list" role="list">
+          <li class="nav-item">
+            <a class="nav-link is-active" href="#services" aria-current="page">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#sectors">Sectors</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#standards">HSE &amp; QA</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <a class="btn btn--ghost" href="tel:+2340000000000">Call Desk</a>
+          <a class="btn btn--primary" href="#quote">Request Quote</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <div class="hero__container">
+        <p class="hero__eyebrow">Abuja's Trusted Hygiene &amp; Sanitation Partner</p>
+
+        <h1 id="hero-heading" class="hero__title">
+          A Fresh Start, Every Single Time
+        </h1>
+
+        <p class="hero__subtitle">
+          Integrated commercial &amp; office cleaning, residential housekeeping,
+          professional laundry, and public-sector sanitation—delivered by vetted,
+          uniformed specialists backed by strict SLAs.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--hero-primary" href="#quote">Request a Free Quote</a>
+          <a class="btn btn--hero-secondary" href="#services">Explore Our Services</a>
+        </div>
+
+        <ul class="hero__highlights" role="list" aria-label="Key service assurances">
+          <li class="hero__highlight-item">5 Integrated Divisions</li>
+          <li class="hero__highlight-item">Vetted &amp; Insured Teams</li>
+          <li class="hero__highlight-item">Eco-Safe &amp; HSE-Compliant</li>
+        </ul>
+      </div>
+    </section>
+    <!-- Additional landing page sections will follow in the next steps -->
+  </main>
+
+  <script>
+    (function () {
+      const header = document.querySelector('[data-header]');
+      const toggle = header.querySelector('.nav-toggle');
+      const nav = header.querySelector('#primary-navigation');
+      const links = nav.querySelectorAll('a');
+
+      function setMenuState(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        nav.classList.toggle('is-open', open);
+        header.classList.toggle('is-menu-open', open);
+      }
+
+      toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        setMenuState(!isOpen);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setMenuState(false);
+          toggle.focus();
+        }
+      });
+
+      links.forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.matchMedia('(max-width: 900px)').matches) {
+            setMenuState(false);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
